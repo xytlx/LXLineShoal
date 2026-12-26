@@ -1,0 +1,23 @@
+LXLineShoal 0.1.0
+Portable search for Windows x64 with .NET Framework 4.8 or later.
+
+1. Extract the Windows ZIP into a local folder and open LXLineShoal.exe.
+   The executable is unsigned. Check the source and SHA256SUMS.txt first.
+2. Choose Add files or drop text files from different folders into the window.
+3. Type a word or phrase and press Enter. Press Esc to cancel.
+4. Select a file to filter results. Choose File info to check its full path.
+   Select a match and choose Full text to inspect it in context.
+5. Save scope writes a .shoal file containing full paths only. Use Open scope
+   to review them next time. Remove missing entries and add their new paths.
+6. Export all writes a UTF-8 text report for the whole scope, even when
+   filtered. It includes paths, query, retained lines, neighbors and omissions.
+   Keep both scopes and reports private. Use a new file for each output.
+
+English is the default. Use the top-right language buttons to switch.
+F1 opens help. Search reads fresh local files and never builds an index.
+Use UTF-8 or UTF-16 with a byte order mark. Up to 256 files, 256 MiB per file,
+65,536 UTF-16 units per line. Results are capped at 10,000 matching lines or
+about 8 million characters. Check warnings before using a partial report.
+
+Close the app and delete its extracted folder to remove it. To reset your
+language choice, delete %LOCALAPPDATA%\LXLineShoal\language.txt.

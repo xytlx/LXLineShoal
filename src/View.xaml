@@ -1,0 +1,299 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#171921" TextElement.Foreground="#EEF0FB" TextElement.FontSize="14"
+      TextElement.FontFamily="Segoe UI, Microsoft YaHei UI" UseLayoutRounding="True"
+      TextOptions.TextFormattingMode="Display" AllowDrop="True">
+  <Grid.Resources>
+    <SolidColorBrush x:Key="muted" Color="#ACB3C9"/>
+    <SolidColorBrush x:Key="soft" Color="#848EA9"/>
+    <SolidColorBrush x:Key="edge" Color="#343846"/>
+    <SolidColorBrush x:Key="accent" Color="#B0B3FF"/>
+    <SolidColorBrush x:Key="teal" Color="#71DECA"/>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#292D3B"/>
+      <Setter Property="Foreground" Value="#EEF0FB"/>
+      <Setter Property="BorderBrush" Value="#3D4357"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Padding" Value="13,5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Face" CornerRadius="6" Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" VerticalAlignment="Center">
+                <Path x:Name="Symbol" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.55"
+                      StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Width="18" Height="18" Margin="0,0,8,0"/>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Tag" Value="{x:Null}"><Setter TargetName="Symbol" Property="Visibility" Value="Collapsed"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Face" Property="Background" Value="#43496D"/>
+                <Setter TargetName="Face" Property="BorderBrush" Value="#979EED"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Background" Value="#5158A9"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#8CFFE6"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value="0.46"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Flat" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#C6CADF"/><Setter Property="Padding" Value="10,4"/>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#ABAFFF"/><Setter Property="Foreground" Value="#181B40"/>
+      <Setter Property="BorderBrush" Value="#C0C4FF"/><Setter Property="MinHeight" Value="40"/>
+      <Setter Property="Padding" Value="21,6"/>
+    </Style>
+    <Style TargetType="ListBox">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#EDF0FE"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+      <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling"/>
+      <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True"/>
+      <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Row" BorderThickness="1" BorderBrush="Transparent" Background="Transparent" CornerRadius="6">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#292E3E"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#303554"/>
+                <Setter TargetName="Row" Property="BorderBrush" Value="#535B91"/></Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="#9CE7D8"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="#1A1C26">
+              <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+                <Track.DecreaseRepeatButton><RepeatButton Opacity="0" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton><RepeatButton Opacity="0" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+                <Track.Thumb><Thumb MinHeight="22"><Thumb.Template><ControlTemplate TargetType="Thumb">
+                  <Border Background="#5A627D" Margin="2" CornerRadius="4"/>
+                </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Hint" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource muted}"/><Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="22"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Code" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/>
+      <Setter Property="FontSize" Value="15"/><Setter Property="Foreground" Value="{StaticResource muted}"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="LineHeight" Value="25"/>
+      <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    </Style>
+  </Grid.Resources>
+  <Grid.RowDefinitions><RowDefinition Height="66"/><RowDefinition/><RowDefinition Height="36"/></Grid.RowDefinitions>
+  <Border Background="#20232F" BorderBrush="{StaticResource edge}" BorderThickness="0,0,0,1" Padding="22,0">
+    <DockPanel LastChildFill="False">
+      <Image Name="Logo" Width="35" Height="35" Margin="0,0,11,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <TextBlock Text="LXLineShoal" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <Border Width="1" Height="24" Background="#414659" Margin="24,0,13,0"/>
+      <Button Name="Open" Style="{StaticResource Flat}" VerticalAlignment="Center"
+          Tag="M2 6V4Q2 3 3 3H7L9 5H15Q16 5 16 6V8 M2 6V14Q2 15 3 15H14L17 8H5L2 15"/>
+      <Button Name="Save" Style="{StaticResource Flat}" VerticalAlignment="Center" Margin="4,0"
+          Tag="M2 3H12L16 7V15H2Z M6 3V7H11V3 M6 15V10H12V15"/>
+      <Border DockPanel.Dock="Right" VerticalAlignment="Center" CornerRadius="7" Padding="3" Background="#141722">
+        <StackPanel Orientation="Horizontal">
+          <Button Name="En" Style="{StaticResource Flat}" Content="English" MinHeight="29" FontSize="13"/>
+          <Button Name="Zh" Style="{StaticResource Flat}" Content="简体中文" MinHeight="29" FontSize="13"/>
+        </StackPanel>
+      </Border>
+      <Button Name="Help" Style="{StaticResource Flat}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,14,0"
+          Tag="M9 2A7 7 0 1 1 8.99 2 M7 7C7 4 12 4 11 7Q11 8 9 9V10 M9 12.5V13"/>
+    </DockPanel>
+  </Border>
+  <Grid Grid.Row="1" Name="Body">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="282"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Background="#1E212C" BorderBrush="{StaticResource edge}" BorderThickness="0,0,1,0">
+      <Grid Margin="16,22,16,14">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+          <RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel LastChildFill="False" Margin="5,0,4,18">
+          <TextBlock Name="ScopeTitle" Style="{StaticResource Heading}"/>
+          <TextBlock Name="ScopeCount" DockPanel.Dock="Right" Foreground="{StaticResource accent}"
+              FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+        <Button Name="AddFiles" Grid.Row="1" MinHeight="40" Background="#303555" Foreground="#D3D6FF"
+            BorderBrush="#50598E" Tag="M9 2V16 M2 9H16"/>
+        <UniformGrid Grid.Row="2" Columns="2" Name="FilterBar" Margin="0,10,0,0">
+          <Button Name="All" Style="{StaticResource Flat}"/>
+          <Button Name="FileInfo" Style="{StaticResource Flat}"/>
+        </UniformGrid>
+        <Grid Grid.Row="3" Margin="0,10,0,8">
+          <ListBox Name="Sources"/>
+          <Grid Name="DropHint" Margin="0,4,0,0">
+            <Rectangle Stroke="#525A72" StrokeDashArray="5 4" RadiusX="9" RadiusY="9"/>
+            <StackPanel VerticalAlignment="Center" Margin="22,0">
+              <Path Data="M2 20H10L14 25H24L28 20H36 M3 20L9 7H13 M25 7H29L35 20V32H3V20 M19 1V17 M13 11L19 17L25 11"
+                  HorizontalAlignment="Center" Stroke="#9EA8DB" StrokeThickness="1.8" StrokeLineJoin="Round"/>
+              <TextBlock Name="DropTitle" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,5"/>
+              <TextBlock Name="DropText" Style="{StaticResource Hint}" TextAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+        </Grid>
+        <Grid Grid.Row="4" Name="FileActions">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Button Name="Remove" Margin="0,0,4,0"/>
+          <Button Name="Clear" Grid.Column="1" Style="{StaticResource Flat}"/>
+        </Grid>
+      </Grid>
+    </Border>
+    <Grid Grid.Column="1" Margin="26,22,26,8">
+      <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Border CornerRadius="7" BorderThickness="1" Background="#10121B" Padding="14,0">
+          <Border.Style><Style TargetType="Border"><Setter Property="BorderBrush" Value="#505672"/>
+            <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#ACB0FF"/></Trigger></Style.Triggers>
+          </Style></Border.Style>
+          <DockPanel>
+            <Path Stroke="#BFC3EB" StrokeThickness="1.8" VerticalAlignment="Center" Margin="0,0,12,0"
+                Data="M8 1A7 7 0 1 1 7.99 1 M13 13L19 19" StrokeEndLineCap="Round"/>
+            <Grid>
+              <TextBlock Name="Prompt" Foreground="#949DB9" FontSize="16" VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+              <TextBox Name="Query" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center"
+                  Foreground="#FAFAFF" CaretBrush="White" SelectionBrush="#7480EF" FontSize="16" MaxLength="512"
+                  AllowDrop="False" ContextMenuService.IsEnabled="False"/>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <CheckBox Name="Exact" Grid.Column="1" Foreground="#CBD0E6" VerticalAlignment="Center" Margin="16,0" Cursor="Hand">
+          <CheckBox.Template>
+            <ControlTemplate TargetType="CheckBox">
+              <StackPanel Orientation="Horizontal" Background="Transparent" Height="34">
+                <Border x:Name="Check" BorderBrush="#8B95B4" BorderThickness="1.5" CornerRadius="4" Width="17" Height="17" VerticalAlignment="Center">
+                  <Path x:Name="Mark" Data="M2 7L6 11L12 3" Stroke="#12163B" StrokeThickness="2" Visibility="Hidden"/>
+                </Border>
+                <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Check" Property="Background" Value="#AEB4FF"/>
+                  <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Check" Property="BorderBrush" Value="#97FDE9"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Check" Property="BorderBrush" Value="White"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </CheckBox.Template>
+        </CheckBox>
+        <Button Name="Go" Grid.Column="2" Style="{StaticResource Primary}" MinWidth="108" FontSize="15"/>
+      </Grid>
+      <DockPanel Grid.Row="1" Margin="0,19,0,13">
+        <Button Name="Export" DockPanel.Dock="Right" Margin="8,0,0,0" Tag="M9 2V12 M5 8L9 12L13 8 M2 11V16H16V11"/>
+        <Button Name="Detail" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+        <TextBlock Name="Summary" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <StackPanel Grid.Row="2">
+        <TextBlock Name="Warning" TextWrapping="Wrap" Foreground="#F9C987" Margin="0,0,0,12"/>
+        <ProgressBar Name="Progress" Foreground="#83D8CE" Background="#34394E" Height="4" BorderThickness="0" Margin="0,0,0,10"/>
+        <Border Height="1" Background="{StaticResource edge}"/>
+      </StackPanel>
+      <Grid Grid.Row="3" Margin="0,6,0,0">
+        <ListBox Name="Results">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Padding="15,12,12,14" BorderBrush="#303442" BorderThickness="0,0,0,1">
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,7">
+                    <TextBlock Text="{Binding Number}" Foreground="{StaticResource teal}" DockPanel.Dock="Right" Margin="8,0,0,0" FontWeight="SemiBold"/>
+                    <Path Data="M2 1H10L14 5V17H2Z M10 1V5H14 M5 9H11 M5 12H9" Stroke="#AFB6FC" StrokeThickness="1.4" StrokeLineJoin="Round" Margin="1,0,10,0"/>
+                    <TextBlock TextTrimming="CharacterEllipsis" ToolTip="{Binding Full}">
+                      <Run Text="{Binding Folder,Mode=OneWay}" Foreground="{StaticResource muted}"/><Run Text="   /   " Foreground="#737D99"/><Run Text="{Binding Name,Mode=OneWay}" FontWeight="SemiBold" Foreground="#DDDEFF"/>
+                    </TextBlock>
+                  </DockPanel>
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="78"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                    <Border Background="#292D48" CornerRadius="3" Grid.Row="1" Grid.ColumnSpan="2"/>
+                    <TextBlock Text="{Binding AboveNo}" Style="{StaticResource Code}" TextAlignment="Right" Margin="0,0,16,0" Foreground="{StaticResource soft}"/>
+                    <TextBlock Text="{Binding Line}" Grid.Row="1" Style="{StaticResource Code}" TextAlignment="Right" Margin="0,0,16,0" Foreground="{StaticResource teal}"/>
+                    <TextBlock Text="{Binding BelowNo}" Grid.Row="2" Style="{StaticResource Code}" TextAlignment="Right" Margin="0,0,16,0" Foreground="{StaticResource soft}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource Code}" Text="{Binding Above}"/>
+                    <TextBlock Grid.Column="1" Grid.Row="1" Style="{StaticResource Code}" Foreground="#F4F4FF">
+                      <Run Text="{Binding Left,Mode=OneWay}"/><Run Text="{Binding Term,Mode=OneWay}" FontWeight="Bold" Background="#8DE4D5" Foreground="#122C34"/><Run Text="{Binding Right,Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock Grid.Column="1" Grid.Row="2" Style="{StaticResource Code}" Text="{Binding Below}"/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Name="Empty" VerticalAlignment="Center" Margin="12,0,12,24">
+          <Viewbox Width="246" Height="134" Margin="0,0,0,21" Name="Artwork">
+            <Canvas Width="246" Height="134">
+              <Path Stroke="#353E61" StrokeThickness="1" Data="M4 98H63 M26 38H220 M184 93H241 M51 21V114 M200 62V108"/>
+              <Path Stroke="#555E91" StrokeThickness="1.6" Data="M20 74H34 M27 67V81 M211 18H221 M216 13V23 M61 121H69 M65 117V125"/>
+              <Path Fill="#242844" Stroke="#535D97" StrokeThickness="1.5" Data="M59 36L123 12L154 98L90 122Z"/>
+              <Path Fill="#333962" Stroke="#7783D7" StrokeThickness="1.5" Data="M82 19L155 10L166 103L93 112Z"/>
+              <Path Fill="#424B85" Stroke="#A3ACFF" StrokeThickness="2" StrokeLineJoin="Round" Data="M105 12H164L184 32V106H105Z M164 12V32H184"/>
+              <Path Stroke="#B8BBF7" StrokeThickness="4" Data="M119 32H146 M119 47H170 M119 62H155 M119 77H167 M119 92H146"/>
+              <Path Fill="#192139" Stroke="#C6CBFF" StrokeThickness="6" StrokeEndLineCap="Round" Data="M136 79A27 27 0 1 1 190 79A27 27 0 1 1 136 79 M183 99L207 123"/>
+              <Path Stroke="#81E1CE" StrokeThickness="5" Data="M146 79H180 M154 68H172 M154 90H172"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock Name="EmptyTitle" TextAlignment="Center" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="24"/>
+          <TextBlock Name="EmptyText" Style="{StaticResource Hint}" Margin="0,9,0,0" MaxWidth="440" TextAlignment="Center"/>
+          <Button Name="Start" HorizontalAlignment="Center" Margin="0,22,0,0" Style="{StaticResource Primary}" Tag="M9 2V16 M2 9H16"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+  <Border Grid.Row="2" Background="#1D202A" BorderBrush="{StaticResource edge}" BorderThickness="0,1,0,0" Padding="21,0">
+    <DockPanel VerticalAlignment="Center">
+      <TextBlock Name="Keys" DockPanel.Dock="Right" Foreground="{StaticResource muted}" FontSize="12" Margin="14,0,0,0"/>
+      <Ellipse Name="Light" Fill="{StaticResource teal}" Width="7" Height="7" Margin="0,0,10,0"/>
+      <TextBlock Name="Status" Foreground="#C2C8DC" TextTrimming="CharacterEllipsis" FontSize="13"/>
+    </DockPanel>
+  </Border>
+  <Border Name="Overlay" Grid.RowSpan="3" Background="#B00B0C15" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+    <Border Background="#222634" BorderBrush="#535B79" BorderThickness="1" CornerRadius="12" Margin="40" Padding="25" MaxWidth="820" MaxHeight="590">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Name="DialogTitle" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Grid.Row="1" Name="DialogHint" Style="{StaticResource Hint}" Margin="0,12,0,16"/>
+        <TextBox Name="DialogText" Grid.Row="2" FontSize="15" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+            Padding="14" BorderThickness="0" VerticalScrollBarVisibility="Auto" Background="#161924" Foreground="#E1E6FB"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+          <Button Name="Back" Margin="0,0,12,0"/><Button Name="Confirm" Style="{StaticResource Primary}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Border>
+</Grid>
