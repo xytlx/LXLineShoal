@@ -220,7 +220,7 @@
         <TextBlock Name="Summary" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
       </DockPanel>
       <StackPanel Grid.Row="2">
-        <TextBlock Name="Warning" TextWrapping="Wrap" Foreground="#F9C987" Margin="0,0,0,12"/>
+        <TextBlock Name="Warning" TextWrapping="Wrap" Foreground="#BED2F9" Margin="0,0,0,12"/>
         <ProgressBar Name="Progress" Foreground="#83D8CE" Background="#34394E" Height="4" BorderThickness="0" Margin="0,0,0,10"/>
         <Border Height="1" Background="{StaticResource edge}"/>
       </StackPanel>

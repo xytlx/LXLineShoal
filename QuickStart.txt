@@ -1,4 +1,4 @@
-LXLineShoal 0.1.0
+LXLineShoal 0.1.1
 Portable search for Windows x64 with .NET Framework 4.8 or later.
 
 1. Extract the Windows ZIP into a local folder and open LXLineShoal.exe.

@@ -488,7 +488,7 @@ namespace Shoal
             string info = ok ? file.Charset : L(file.Code);
             if (ok && file.Kept < file.Count) info = L("stored", file.Kept, file.Count);
             var meta = new DockPanel { Margin = new Thickness(0, 4, 0, 0) };
-            var state = new TextBlock { Text = info, FontSize = 12, Foreground = warn ? Paint("#F4C085") : Color("muted") };
+            var state = new TextBlock { Text = info, FontSize = 12, Foreground = warn ? Paint("#B4CAF8") : Color("muted") };
             DockPanel.SetDock(state, Dock.Right);
             meta.Children.Add(state);
             meta.Children.Add(new TextBlock { Text = file.Folder, FontSize = 12, Foreground = Color("muted"),

@@ -51,7 +51,7 @@ function Save-View($Name,[int]$Width=1240,[int]$Height=770) {
 try {
     $binary = (Resolve-Path -LiteralPath $Exe).Path
     $app = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($binary))
-    Assert-True ($app.GetName().Version.ToString() -eq '0.1.0.0' -and $app.GetName().ProcessorArchitecture -eq 'Amd64') 'version and architecture'
+    Assert-True ($app.GetName().Version.ToString() -eq '0.1.1.0' -and $app.GetName().ProcessorArchitecture -eq 'Amd64') 'version and architecture'
     $a = New-Sample 'Aurora\events.log' ("06:12:00   Session opened\n06:12:01   Read 24 packets from relay 07\n06:12:08   Timeout waiting for channel 03\n06:12:09   Reconnecting in 2 seconds\n06:12:11   Connection restored\n06:15:10   Received partial response\n06:15:18   Timeout after 8 seconds\n06:15:20   Retry succeeded" -replace '\\n',[Environment]::NewLine)
     $b = New-Sample 'Meridian\events.log' ("09:48:02   Station online\n09:48:05   Request queued on port 08\n09:48:13   TIMEOUT waiting for reply\n09:48:16   Retry succeeded" -replace '\\n',[char]10)
     $c = New-Sample 'Meridian\handover.md' ("# Shift notes\nCheck the timeout value before the next pass.\nKeep the payload under 128 KiB." -replace '\\n',[char]10) ([Text.Encoding]::Unicode)

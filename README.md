@@ -1,5 +1,8 @@
 # LXLineShoal
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [Read in Simplified Chinese](README.zh-CN.md) · [Testing](docs/testing.md) · [Release notes](CHANGELOG.md)
 
 Search a hand-picked set of text files from different folders. Save the paths for later, inspect matching lines in context and export one report with source locations.
